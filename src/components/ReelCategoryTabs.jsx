@@ -1,20 +1,13 @@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const ReelCategoryTabs = ({ value, onChange, categories }) => (
-  <Tabs value={value} onValueChange={onChange} className="w-full flex justify-center mb-6 sm:mb-8 animate-fade-in">
-    <TabsList 
-      className="flex flex-nowrap justify-start sm:justify-center items-center w-full max-w-full overflow-x-auto py-1 px-4 sm:px-2 bg-zinc-900/60 border border-zinc-800/80 rounded-2xl gap-1 no-scrollbar"
-      style={{
-        scrollbarWidth: "none",
-        msOverflowStyle: "none",
-        WebkitOverflowScrolling: "touch"
-      }}
-    >
-      {categories.map(cat => (
+  <Tabs value={value} onValueChange={onChange} className="mb-6 sm:mb-8">
+    <TabsList className="flex justify-start w-full h-auto p-0 gap-1 bg-transparent overflow-x-auto no-scrollbar">
+      {categories.map((cat) => (
         <TabsTrigger
           key={cat.key}
           value={cat.key}
-          className="mx-0.5 sm:mx-1 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm rounded-xl font-semibold transition-colors story-link whitespace-nowrap data-[state=active]:bg-violet-500 data-[state=active]:text-white text-zinc-400 hover:text-zinc-200 cursor-pointer"
+          className="shrink-0 px-3.5 py-2 text-sm rounded-lg font-medium text-zinc-400 hover:text-white transition-colors data-[state=active]:bg-violet-600 data-[state=active]:text-white data-[state=active]:shadow-none"
         >
           {cat.label}
         </TabsTrigger>

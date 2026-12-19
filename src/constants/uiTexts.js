@@ -13,6 +13,12 @@ export const OWNER = {
   },
 };
 
+// WhatsApp link that names the video the visitor was looking at.
+export const whatsappVideoLink = (title) =>
+  `${OWNER.whatsapp.url.split("?")[0]}?text=${encodeURIComponent(
+    `Hi, I saw "${title}" in your portfolio and want something similar.`
+  )}`;
+
 // ─── Site-wide ───────────────────────────────────────────────────────────────
 export const SITE = {
   brandName: "editverse",
@@ -106,7 +112,7 @@ export const BRANDS_SECTION = {
 export const BRANDS = [
   { name: "Bartisans", img: "/brands/bartisans.jpg", url: "https://www.instagram.com/bartisans.in/", category: "Hospitality" },
   { name: "eatmurukku", img: "/brands/murukku.jpg", url: "https://www.instagram.com/eatmurukku/", category: "Hospitality" },
-  { name: "Kytvhens", img: "/brands/kytchens.jpg", url: "https://www.instagram.com/kytchens/", category: "Hospitality" },
+  { name: "Kytchens", img: "/brands/kytchens.jpg", url: "https://www.instagram.com/kytchens/", category: "Hospitality" },
   { name: "Eagle Boys", img: "/brands/eagleboys.jpg", url: "https://www.instagram.com/eagleboys_pizzeria.loni/", category: "Food & Beverage" },
   { name: "The Fitness Empire", img: "/brands/fitnessempire.jpg", url: "https://www.instagram.com/fitness_empire_loni_kalbhor/", category: "Health & Fitness" },
   { name: "The Soulvard", img: "/brands/thesoulvard.jpg", url: "https://www.instagram.com/thesoulvard/", category: "Lifestyle" },
@@ -117,68 +123,51 @@ export const BRANDS = [
 export const PORTFOLIO = {
   heading: "My",
   headingAccent: "Portfolio",
-  subtitle: "A showcase of creative video content across different formats and platforms",
+  subtitle: "Reels and ads I've edited for brands, creators and real estate.",
+  featuredLabel: "Featured",
   longForm: {
-    heading: "Long Form Content",
-    subtitle: "Featured video edits showcasing creative storytelling and professional production quality",
+    heading: "Long-form",
+    subtitle: "Event films and promos.",
   },
-  vertical: {
-    heading: "Vertical Content",
-    subtitle: "Vertical format content designed for maximum engagement across social platforms",
+  details: {
+    about: "About",
+    goal: "Goal",
+    role: "What I did",
+    result: "Result",
+    cta: "Want something like this?",
   },
   cta: {
-    heading: "Ready to Create Your",
-    headingAccent: "Next Project?",
-    subtitle: "Let's collaborate and bring your creative vision to life with professional video content.",
+    heading: "Have a video in mind?",
     button: "Start Your Project",
   },
 };
 
-// ─── YouTube Videos ───────────────────────────────────────────────────────────
+// ─── Videos ───────────────────────────────────────────────────────────────────
+// Every video may have: title, client, services (list), goal, role, result, summary.
+// Anything left out is simply not shown.
 export const YOUTUBE_VIDEOS = [
-  { id: "xjb1SzUb4rU", title: "Restaurant Promo — Bartisans", description: "Cinematic food & ambiance reel for Pune's popular cocktail bar", client: "Bartisans", category: "Brand Content" },
-  { id: "nWuKVOo50aY", title: "Fitness Transformation Edit", description: "High-energy workout montage with dynamic transitions", client: "Fitness Empire", category: "Health & Fitness" },
-  { id: "64M463Dn14Q", title: "Cinematic Travel Story", description: "Narrative-driven travel video with color grading & sound design", client: "Personal Project", category: "Storytelling" },
-  { id: "cgquyjJJ6MA", title: "Brand Commercial — Soulvard", description: "Lifestyle brand commercial with premium visual aesthetics", client: "The Soulvard", category: "Lifestyle" },
+  { id: "xjb1SzUb4rU", youtubeId: "xjb1SzUb4rU", title: "Sports Promo", category: "Sports" },
+  { id: "nWuKVOo50aY", youtubeId: "nWuKVOo50aY", title: "College Team Reveal", category: "College" },
+  { id: "64M463Dn14Q", youtubeId: "64M463Dn14Q", title: "Vishwanath Sports Meet", category: "After movie" },
+  { id: "cgquyjJJ6MA", youtubeId: "cgquyjJJ6MA", title: "College Farewell", category: "After movie" },
 ];
 
-// ─── Reels / Vertical Videos ─────────────────────────────────────────────────
-export const REEL_CATEGORIES = [
-  { key: "Lifestyle", label: "Lifestyle" },
-  { key: "Fitness", label: "Fitness" },
-  { key: "Micro-Learning", label: "Micro-Learning" },
-  { key: "UGC Ads", label: "UGC Ads" },
-  { key: "Real Estate", label: "Real Estate" },
-  { key: "concert", label: "Concert" },
-];
-
-// Live reels come from the Google Sheet (see src/hooks/useReels.js). REEL_CATEGORIES and
-// REELS are the fallback used when VITE_REELS_SHEET_CSV_URL is unset or the sheet fails to load.
-export const vimeoUrl = (id) =>
-  `https://player.vimeo.com/video/${id}?title=0&byline=0&portrait=0`;
-
+// Live reels come from the Google Sheet (see src/hooks/useReels.js). This list is the
+// fallback used when VITE_REELS_SHEET_CSV_URL is unset or the sheet fails to load.
 export const REELS = [
-  //lifestyle
-  { id: "c2", category: "Lifestyle", vimeoId: "1107158436", title: "Model/Fashion Shoot Edit", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  { id: "c3", category: "Lifestyle", vimeoId: "1179918912", title: "Trending Edit", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  { id: "e2", category: "Lifestyle", vimeoId: "1179919960", title: "Event 2", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  //Micro-Learning
-  { id: "i2", category: "Micro-Learning", vimeoId: "1179917602", title: "Info Reel 2", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  { id: "i3", category: "Micro-Learning", vimeoId: "1199116542", title: "Info Reel 3", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  //UGC ads
-  { id: "o4", category: "UGC Ads", vimeoId: "1204760033", title: "Skincare Promo", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-
-  { id: "o5", category: "UGC Ads", vimeoId: "1204760032", title: "Fashion Outfit", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  //Fitness
-  { id: "o1", category: "Fitness", vimeoId: "1106914506", title: "Other Edit 1", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  { id: "o2", category: "Fitness", vimeoId: "1136422943", title: "Fitness Reel", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  //Real Estate
-  { id: "o3", category: "Real Estate", vimeoId: "1137229787", title: "Real Estate-1", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  { id: "re2", category: "Real Estate", vimeoId: "1211129693", title: "Real Estate-2", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  { id: "re3", category: "Real Estate", vimeoId: "1207097087", title: "Real Estate-3", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-  //concert
-  { id: "e1", category: "concert", vimeoId: "1129288199", title: "Event 1", get embedUrl() { return vimeoUrl(this.vimeoId); } },
-
+  { id: "c2", category: "Lifestyle", vimeoId: "1107158436", title: "Streetwear brand promo", client: "The Soulvard", services: ["Speed ramps", "Color grade"], role: "Filmed handheld on an iPhone and edited in Premiere Pro." },
+  { id: "c3", category: "Lifestyle", vimeoId: "1179918912", title: "Trend-led brand reel", client: "Murukku", services: ["Pacing", "Sound design", "Color grade"], goal: "Boost page engagement.", role: "Full post-production: framing, pacing, color grading, sound effects and audio clean-up." },
+  { id: "e2", category: "Lifestyle", vimeoId: "1179919960", title: "Lifestyle Event" },
+  { id: "o1", category: "Fitness", vimeoId: "1106914506", title: "Fitness Edit" },
+  { id: "o2", category: "Fitness", vimeoId: "1136422943", title: "Fitness Reel" },
+  { id: "i2", category: "Micro-Learning", vimeoId: "1179917602", title: "Info Reel" },
+  { id: "i3", category: "Micro-Learning", vimeoId: "1199116542", title: "Explainer concept reel", client: "D2CX (trial)", services: ["Visual storytelling"], goal: "Make a short lesson engaging and easy to follow." },
+  { id: "o4", category: "UGC Ads", vimeoId: "1204760033", title: "Skincare UGC Promo" },
+  { id: "o5", category: "UGC Ads", vimeoId: "1204760032", title: "Fashion Outfit UGC Promo" },
+  { id: "o3", category: "Real Estate", vimeoId: "1137229787", title: "Luxury home tour", client: "US real estate client", services: ["Speed ramps", "3D text", "Color grade"], goal: "A high-end property edit.", role: "Stabilized handheld footage, corrected framing, added speed ramps and 3D text, and graded the color. Delivered within 2 days." },
+  { id: "re2", category: "Real Estate", vimeoId: "1211129693", title: "Dubai property reel", client: "Dubai real estate client", services: ["Captions", "AI transitions", "Color grade"], role: "Dynamic captions, speed ramps, cinematic color grade, and AI-assisted transitions and clips." },
+  { id: "re3", category: "Real Estate", vimeoId: "1207097087", title: "Neighbourhood home showcase", client: "Canada real estate client", services: ["3D motion graphics", "AI visuals", "Captions"], role: "Animated captions, 3D motion graphics, AI visual clips and AI transitions." },
+  { id: "e1", category: "Concert", vimeoId: "1129288199", title: "College festival highlights", client: "College event", services: ["Event coverage", "Pacing"], role: "Filmed on an iPhone and edited in Premiere Pro." },
 ];
 
 // ─── 404 Page ────────────────────────────────────────────────────────────────

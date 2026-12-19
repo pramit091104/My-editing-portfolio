@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
-import { REELS, REEL_CATEGORIES, vimeoUrl } from "@/constants/uiTexts";
+import { PORTFOLIO, REELS } from "@/constants/uiTexts";
 
 // Google Sheet → File → Share → Publish to web → (sheet) → CSV. Paste that link here.
 const SHEET_CSV_URL = import.meta.env.VITE_REELS_SHEET_CSV_URL;
 
-const FALLBACK = { reels: REELS, categories: REEL_CATEGORIES };
+export const FEATURED_KEY = "__featured";
+
+// "Featured" comes first when any reel is marked; other tabs follow the order in the list.
+function withCategories(reels) {
+  const categories = [...new Set(reels.map((r) => r.category))].map((key) => ({ key, label: key }));
+  if (reels.some((r) => r.featured)) categories.unshift({ key: FEATURED_KEY, label: PORTFOLIO.featuredLabel });
+  return { reels, categories };
+}
+
+const FALLBACK = withCategories(REELS);
 
 // Minimal CSV parser that handles quoted fields ("a, b"), escaped quotes ("") and CRLF.
 function parseCsv(text) {
@@ -35,32 +44,43 @@ const extractVimeoId = (value) => (value.match(/\d{6,}/) || [])[0];
 
 const isHidden = (value) => ["no", "false", "0", "hide", "hidden"].includes(value.toLowerCase());
 
+const isYes = (value) => ["yes", "true", "1", "y"].includes(value.toLowerCase());
+
+// Titles written as "Name:<line break>Description" are split, so the name stays short.
+function splitTitle(value) {
+  const [, name, summary] = value.match(/^([^\n]*?)\s*:\s*\n+([\s\S]+)$/) || [null, value, ""];
+  return { title: name.trim(), summary: summary.trim() };
+}
+
 function rowsToReels(rows) {
   const [header, ...body] = rows;
   const col = Object.fromEntries(header.map((h, i) => [h.trim().toLowerCase(), i]));
   const get = (r, name) => (col[name] !== undefined ? (r[col[name]] || "").trim() : "");
 
   const reels = [];
-  const categoryKeys = [];
 
   body.forEach((r, idx) => {
     const category = get(r, "category");
     const vimeoId = extractVimeoId(get(r, "vimeo"));
     if (!category || !vimeoId || isHidden(get(r, "show"))) return;
 
-    if (!categoryKeys.includes(category)) categoryKeys.push(category);
+    const { title, summary } = splitTitle(get(r, "title"));
     reels.push({
       id: `sheet-${idx}`,
       category,
       vimeoId,
-      title: get(r, "title") || category,
-      embedUrl: vimeoUrl(vimeoId),
+      title: title || category,
+      summary,
+      client: get(r, "client"),
+      services: get(r, "services").split(/[,·|\n]/).map((v) => v.trim()).filter(Boolean),
+      goal: get(r, "goal"),
+      role: get(r, "role"),
+      result: get(r, "result"),
+      featured: isYes(get(r, "featured")),
     });
   });
 
-  // Tabs appear in the order categories first show up in the sheet.
-  const categories = categoryKeys.map((key) => ({ key, label: key }));
-  return { reels, categories };
+  return withCategories(reels);
 }
 
 export function useReels() {
